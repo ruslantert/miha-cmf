@@ -35,3 +35,129 @@
 
 </body>
 </html>
+  [index.css](https://github.com/user-attachments/files/23685158/index.css)
+/* Reset simplu */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Fundal general */
+body {
+    background: linear-gradient(135deg, #ffe6f2, #ffd9ec);
+    padding: 20px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Titlul principal */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    color: #d6006d;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 3px #ffffff;
+}
+
+/* Paragrafe */
+p {
+    max-width: 700px;
+    margin: 10px auto;
+    font-size: 18px;
+    background: #ffffffaa;
+    padding: 12px 18px;
+    border-radius: 10px;
+    backdrop-filter: blur(3px);
+    box-shadow: 0 4px 10px #00000020;
+}
+
+/* Imagini */
+img {
+    display: block;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px #00000040;
+    transition: transform 0.3s ease;
+}
+
+/* Efect la hover pe imagine */
+img:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive pentru telefoane */
+@media(max-width: 600px) {
+
+    h1 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 16px;
+        padding: 10px 14px;
+    }
+
+    img {
+        width: 90%;
+        height: auto;
+    }
+}
+/* Responsive pentru telefoane */
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    p {
+        font-size: 16px;
+        padding: 8px 12px;
+        max-width: 100%;
+    }
+
+    img {
+        width: 90%;      /* Imaginile se scalează la 90% din ecran */
+        height: auto;
+        margin: 15px auto;
+    }
+}
+
+
+    [index.js](https://github.com/user-attachments/files/23685159/index.js)
+// Afișează un mesaj de bun venit la încărcarea paginii
+window.addEventListener('DOMContentLoaded', () => {
+    alert("Bine ai venit pe pagina dedicată Mihaelei!");
+});
+
+// Efect simplu la click pe imagini
+const images = document.querySelectorAll('img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        img.style.transform = "scale(1.2)";
+        setTimeout(() => {
+            img.style.transform = "scale(1)";
+        }, 500);
+    });
+});
+
+// Schimbare culoare text la hover pe paragrafe
+const paragraphs = document.querySelectorAll('p');
+
+paragraphs.forEach(p => {
+    p.addEventListener('mouseenter', () => {
+        p.style.backgroundColor = "#ffe6f2";
+    });
+    p.addEventListener('mouseleave', () => {
+        p.style.backgroundColor = "#ffffffaa";
+    });
+});
+
+
